@@ -28,12 +28,12 @@ nav [href="#youtube"] img{width:4.18em}
 nav [href="#instagram"] img{width:5.1em}
 .discord img{display:block;width:4.5em;height:1.32em}
 a{color:inherit;display:flex;align-items:center;gap:.25em;font:900 5.5cqw/1.18 Arial,sans-serif;letter-spacing:-.065em;text-decoration:none}
-a span{position:relative}
-a span::after{content:"";position:absolute;left:0;right:0;bottom:.015em;height:.065em;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .23s cubic-bezier(.22,.68,.32,1)}
-a:is(:hover,:focus-visible,:active) span::after{transform:scaleX(1)}
-a svg{width:.74em;stroke:#ed291d;stroke-width:5;fill:none;transition:transform .18s}
+.arrow{flex:none;width:.82em;fill:#da2818}
+nav a:first-child .arrow{rotate:-5deg}
+nav a:nth-child(2) .arrow{rotate:6deg}
+.back .arrow{width:1.38em;scale:-1 1;rotate:-8deg}
 a:is(:hover,:focus-visible,:active){color:#c02114}
-a:is(:hover,:focus-visible,:active) svg{transform:translate(10%,-10%) rotate(8deg)}
+a:is(:hover,:focus-visible,:active) .arrow{fill:#af1b0d}
 a:focus-visible{outline:3px dashed currentColor;outline-offset:4px}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;background:var(--grain);mix-blend-mode:hard-light}
 @media(max-aspect-ratio: 6/5){
@@ -45,7 +45,6 @@ footer{padding:2cqw 9cqw 7cqw}
 
 nav{flex-direction:column;align-items:flex-start;gap:2.5cqw}
 a{font-size:clamp(36px,13.5cqw,105px)}
-a:nth-child(2) svg{rotate:7deg}
 }
 @media(min-aspect-ratio: 6/5){main{width:min(100%,103svh);min-width:min(100%,680px)}}
 main{background:#f8f4ee url(paper.png) center/cover;background-blend-mode:luminosity}
@@ -57,10 +56,10 @@ figure i+i{left:81%;top:14%;transform:rotate(24deg)}
  h1,figure{transition:translate .55s ease-out}
  h1{translate:calc(-2px * var(--x,0)) calc(-2px * var(--y,0))}
  figure{translate:calc(1.5px * var(--x,0)) calc(1.5px * var(--y,0))}
-
+ .arrow{transition:transform .18s ease-out}
+ a:is(:hover,:focus-visible,:active) .arrow{transform:translate(10%,-7%) rotate(6deg)}
 }
-@media(prefers-reduced-motion:reduce){a svg,a span::after{transition:none}}
-</style><link rel="stylesheet" href="pages.css?v=clippings">
+</style><link rel="stylesheet" href="pages.css?v=ink">
 <main id="home">
 <h1><img src="hxrmless.webp" alt="HXRMLESS" width="2058" height="574" fetchpriority="high"></h1>
 <figure>
@@ -79,26 +78,36 @@ figure i+i{left:81%;top:14%;transform:rotate(24deg)}
 </main>
 <main id="feed" hidden>
 <header>
- <a class="back" href="#home">← <img src="hxrmless.webp" alt="HXRMLESS"></a>
- <h2><a class="profile" href="#"><span></span><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 41Q21 17 38 5M11 8L39 4Q36 15 35 31"/></svg></a></h2>
+ <a class="back" href="#home" aria-label="Back to HXRMLESS"><img src="hxrmless.webp" alt="HXRMLESS"></a>
+ <h2><a class="profile" href="#"><span></span></a></h2>
  <a class="handle" href="#">@hxrm_less</a>
 </header>
 <small id="feed-status" role="status"></small>
 <section class="stories" aria-label="Recent posts"></section>
 </main>
 <div id="notice" role="status" aria-live="polite" hidden></div>
-<template id="story"><a class="story"><div class="thumb"><img alt=""></div><div class="caption"><time></time><b dir="auto"></b></div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 41Q21 17 38 5M11 8L39 4Q36 15 35 31"/></svg></a></template>
+<template id="story"><a class="story"><div class="thumb"><img alt=""></div><div class="caption"><time></time><b dir="auto"></b></div></a></template>
+<template id="marker">
+ <svg class="arrow" viewBox="0 0 100 84" aria-hidden="true">
+  <path fill-rule="evenodd" d="M3 75Q5 63 14 51L12 52C28 30 51 21 79 18L86 19L87 26L82 30C56 32 26 44 11 73L8 81L6 78L6 72L4 78Z M13 59Q24 41 41 34Q23 45 13 59 M48 30L64 25L56 26Z"/>
+  <path fill-rule="evenodd" d="M47 4L53 4L50 2Q63 2 86 12L95 16L98 21L96 26Q82 39 72 56L67 60L66 57L63 59L62 53Q67 42 82 25L82 22Q70 15 50 11L45 8Z M75 43L89 26L80 36Z"/>
+  <path d="M1 69Q3 59 11 51L6 60ZM20 42Q32 29 55 23Q35 30 20 42M57 13L68 16L77 21ZM75 55Q81 43 92 35Z"/>
+ </svg>
+</template>
 <script>
-for(const a of document.querySelectorAll("#home nav a"))a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 41Q21 17 38 5M11 8L39 4Q36 15 35 31"/></svg>')
+const marker=document.querySelector('#marker').content.firstElementChild
+for(const link of document.querySelectorAll('#home nav a,.profile'))link.append(marker.cloneNode(true))
+document.querySelector('.back').prepend(marker.cloneNode(true))
+document.querySelector('#story').content.querySelector('a').append(marker.cloneNode(true))
 let seed=23
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-function tear(points,pad){
+function tear(points,pad,height=172.35){
  const coords=[]
  // Displace each tear perpendicular to its direction, down to fine fibers.
  function split([x,y],[u,v],depth){
   const dx=u-x,dy=v-y,len=Math.hypot(dx,dy)
   if(len<.28||depth===9){
-   coords.push((x/3).toFixed(3)+'% '+((y+pad)*100/(172.35+pad)).toFixed(3)+'%')
+   coords.push((x/3).toFixed(3)+'% '+((y+pad)*100/(height+pad)).toFixed(3)+'%')
    return
   }
   const fraction=.32+rand()*.36
@@ -134,6 +143,18 @@ for(let i=0;i<pixels.data.length;i+=4){
 }
 ctx.putImageData(pixels,0,0)
 document.body.style.setProperty('--grain','url('+c.toDataURL()+')')
+// Two different tears leave a sliver of exposed pulp along the ripped edge.
+const slip = document.querySelector('#notice')
+slip.style.setProperty('--pulp',tear([
+ [4,4],[43,2],[74,4],[104,3],[155,4],[179,2],[229,4],[275,2],[297,3],
+ [294,12],[298,20],[295,32],[297,42],[270,41],[243,44],[190,42],[161,44],
+ [133,42],[114,44],[75,42],[50,44],[29,42],[3,43],[6,29],[2,17],[4,4]
+],0,46))
+slip.style.setProperty('--face',tear([
+ [7,5],[36,4],[70,6],[104,4],[150,5],[180,3],[225,6],[270,4],[292,4],
+ [291,13],[295,24],[291,33],[296,40],[268,38],[241,42],[192,39],[158,42],
+ [128,39],[107,43],[71,40],[47,42],[24,39],[6,42],[8,29],[4,18],[7,5]
+],0,46))
 // Keep the poster layers within three pixels of their resting positions.
 const poster=document.querySelector('main')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')

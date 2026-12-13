@@ -8,8 +8,30 @@ body:after{z-index:12}
 .discord svg:last-child{width:.86em}
 .discord:hover,.discord:focus-visible{color:#c02114}
 button:focus-visible{outline:2px dashed currentColor}
-#notice{position:fixed;bottom:max(4svh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) rotate(-1deg);width:max-content;max-width:94vw;font:bold 16px/1.4 'Courier New',monospace;text-align:center;background:#191815;color:white;padding:16px 22px;z-index:20;box-shadow:4px 4px #db271b}
-#notice input{display:block;margin:7px auto 0;padding:6px;font:16px monospace;width:min(70vw,300px)}
+.discord{anchor-name:--invite}
+#notice{
+ position:fixed;z-index:20;left:50%;bottom:max(4svh,env(safe-area-inset-bottom));
+ transform:translateX(-50%) rotate(2.3deg);width:max-content;max-width:96vw;
+ padding:17px clamp(18px,5.8vw,26px);text-align:center;color:#241e18;
+ font:700 clamp(13px,3.95vw,15px)/1.3 'Courier New',monospace;letter-spacing:-.045em;
+ text-wrap:balance;filter:drop-shadow(0 1px .65px #3520095c) drop-shadow(0 3px 3px #33210932)
+}
+#notice:before,#notice:after{content:"";position:absolute;inset:0;pointer-events:none}
+#notice:before{z-index:-2;clip-path:var(--pulp);background:#fffef6}
+#notice:after{
+ z-index:-1;clip-path:var(--face);
+ background:linear-gradient(#fffcf3ad,#fffcf3ad),#fcf7e9 url(paper.png) 39% 68%/145% auto;
+ background-blend-mode:normal,luminosity
+}
+#notice input{display:block;margin:7px auto 0;padding:6px;font:16px monospace;width:min(70vw,300px);color:inherit;background:#fffdf6;border:1px solid #978b74}
+@supports (top:anchor(center)){
+ #notice{position-anchor:--invite;bottom:auto;top:clamp(36px,anchor(center),calc(100dvh - 36px - env(safe-area-inset-bottom)));transform:translate(-50%,-50%) rotate(2.3deg)}
+ #notice:has(input){top:clamp(85px,anchor(center),calc(100dvh - 85px - env(safe-area-inset-bottom)))}
+}
+@media(prefers-reduced-motion:no-preference){
+ #notice:not([hidden]){animation:settle-slip .18s ease-out}
+ @keyframes settle-slip{from{translate:0 -5px;rotate:-.8deg}to{translate:0 0;rotate:0deg}}
+}
 #feed{padding:0;justify-content:flex-start;outline:none}
 #feed header{padding:4cqw 6cqw 0}
 .back,.handle,#feed-status,time{font:700 clamp(14px,2.1cqw,19px)/1.25 'Courier New',monospace;letter-spacing:-.035em}
@@ -25,7 +47,6 @@ button:focus-visible{outline:2px dashed currentColor}
 .profile span{flex:1;min-width:0}
 .profile img{display:block;width:100%;height:1.2em}
 .profile svg{height:.64em;width:.64em;flex:none}
-.profile span:after{height:.033em;bottom:.01em;background:#df2819}
 .handle{margin-top:.5cqw}
 
 
