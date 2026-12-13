@@ -21,8 +21,11 @@ footer{padding:1.5cqw 5cqw 5cqw}
 p{font:bold clamp(16px,2.3cqw,30px)/1.25 'Courier New',monospace;text-align:center;margin:1cqw 0 2cqw}
 nav{display:flex;justify-content:space-between}
 a{color:inherit;display:flex;align-items:center;gap:.25em;font:900 5.5cqw/1.18 Arial,sans-serif;letter-spacing:-.065em;text-decoration:none}
+a span{position:relative}
+a span::after{content:"";position:absolute;left:0;right:0;bottom:.015em;height:.065em;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .23s cubic-bezier(.22,.68,.32,1)}
+a:is(:hover,:focus-visible,:active) span::after{transform:scaleX(1)}
 a svg{width:.74em;stroke:#ed291d;stroke-width:5;fill:none;transition:transform .18s}
-a:hover,a:focus-visible{color:#c02114}
+a:is(:hover,:focus-visible,:active){color:#c02114}
 a:is(:hover,:focus-visible,:active) svg{transform:translate(10%,-10%) rotate(8deg)}
 a:focus-visible{outline:3px dashed currentColor;outline-offset:4px}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;background:var(--grain);mix-blend-mode:hard-light}
@@ -49,7 +52,7 @@ figure i+i{left:81%;top:14%;transform:rotate(24deg)}
  figure{translate:calc(1.5px * var(--x,0)) calc(1.5px * var(--y,0))}
  .mark{translate:calc(3px * var(--x,0)) calc(3px * var(--y,0))}
 }
-@media(prefers-reduced-motion:reduce){a svg{transition:none}}
+@media(prefers-reduced-motion:reduce){a svg,a span::after{transition:none}}
 </style>
 <main>
 <h1 aria-label="HXRMLESS"><span>H</span><span>X</span><span>R</span><span>M</span><span>L</span><span>E</span><span>S</span><span>S</span></h1>
@@ -60,9 +63,9 @@ figure i+i{left:81%;top:14%;transform:rotate(24deg)}
 <svg class="mark" viewBox="0 0 500 48" aria-hidden="true"><path d="M0 29L25 20 19 19Q190 -1 493 7L485 10 500 14 479 19Q226 13 5 37L18 31ZM64 43Q221 15 435 22L421 26 438 29Q241 29 81 48L87 44Z"/></svg>
 <footer><p>join the hxrm fam below</p>
 <nav aria-label="Social links">
-<a href="https://www.tiktok.com/@hxrm_less">TikTok</a>
-<a href="https://www.youtube.com/@hxrm_less">YouTube</a>
-<a href="https://discord.gg/Ddhaj2aSVB">Discord</a>
+<a href="https://www.tiktok.com/@hxrm_less"><span>TikTok</span></a>
+<a href="https://www.youtube.com/@hxrm_less"><span>YouTube</span></a>
+<a href="https://discord.gg/Ddhaj2aSVB"><span>Discord</span></a>
 </nav></footer>
 </main>
 <script>
