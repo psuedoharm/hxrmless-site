@@ -1,0 +1,32 @@
+name: Refresh social posts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-social.yml'
+      - 'feeds.mjs'
+      - 'publish-feeds.mjs'
+
+concurrency: refresh-social-posts
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the three public feeds
+        run: node publish-feeds.mjs
+      - name: Publish changed posts and covers
+        run: |
+          git add -- posts.json 'cover-*'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public social posts'
+          git push origin HEAD:main
