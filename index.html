@@ -8,18 +8,25 @@
 *{box-sizing:border-box}
 body{margin:0;color:#141311;background:#1a1917;display:grid;place-items:center;min-height:100svh}
 main{width:min(100%,1320px);background:#f5efdf;position:relative;overflow:hidden;container-type:inline-size}
-h1{font:normal 24cqw/.99 Anton,sans-serif;letter-spacing:-.04em;text-align:center;margin:3cqw 0 0;transform:scaleY(1.19);transform-origin:top}
-figure{position:relative;width:100%;height:51cqw;margin:-2.5cqw 0 0;isolation:isolate}
+h1{position:relative;width:93%;height:29cqw;margin:2cqw auto 0;flex:none}
+h1 img{display:block;width:100%;height:100%}
+h1 .flash{position:absolute;inset:0;filter:grayscale(1) contrast(.37) brightness(1.15);pointer-events:none}
+figure{position:relative;width:100%;height:51cqw;margin:-1cqw 0 0;isolation:isolate}
 .print,.scrap:before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:300/172.35}
 .print{clip-path:var(--rip);background:#252321}
-.print img{display:block;position:absolute;left:1%;top:-6%;width:100%;height:auto;filter:grayscale(1) contrast(1.17) brightness(1.08)}
-.print:after{content:"";position:absolute;inset:0;background:radial-gradient(#100f0e 16%,transparent 51%) 0 0/3px 3px;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 20% 34% at 43% 44%,#0005 0%,#0009 49%,#000e 100%)}
+.print img{display:block;position:absolute;left:1%;top:-6%;width:100%;height:auto}
+.print:after{content:"";position:absolute;inset:0;background:radial-gradient(#100f0e 16%,transparent 51%) 0 0/3px 3px;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 20% 34% at 43% 44%,#0002 0%,#0006 49%,#000a 100%)}
 .scrap:before{aspect-ratio:300/184.35;transform:translateY(-6.509%);clip-path:var(--paper);background:#fffdf9 url(paper.png) center/cover;background-blend-mode:soft-light}
 svg{display:block;overflow:visible}
 
 footer{padding:1.5cqw 5cqw 5cqw}
 
 nav{display:flex;justify-content:space-between}
+nav img{display:block;height:1.18em}
+nav [href="#tiktok"] img{width:3.34em}
+nav [href="#youtube"] img{width:4.18em}
+nav [href="#instagram"] img{width:5.1em}
+.discord img{display:block;width:4.5em;height:1.32em}
 a{color:inherit;display:flex;align-items:center;gap:.25em;font:900 5.5cqw/1.18 Arial,sans-serif;letter-spacing:-.065em;text-decoration:none}
 a span{position:relative}
 a span::after{content:"";position:absolute;left:0;right:0;bottom:.015em;height:.065em;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .23s cubic-bezier(.22,.68,.32,1)}
@@ -31,8 +38,8 @@ a:focus-visible{outline:3px dashed currentColor;outline-offset:4px}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;background:var(--grain);mix-blend-mode:hard-light}
 @media(max-aspect-ratio: 6/5){
 main{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-h1{margin-top:7cqw;transform:scaleY(1.8)}
-figure{width:104%;margin:10cqw -2% 0;height:54cqw}
+h1{width:94%;height:33cqw;margin-top:5cqw}
+figure{width:104%;margin:2.76cqw -2% 0;height:54cqw}
 
 footer{padding:2cqw 9cqw 7cqw}
 
@@ -53,9 +60,9 @@ figure i+i{left:81%;top:14%;transform:rotate(24deg)}
 
 }
 @media(prefers-reduced-motion:reduce){a svg,a span::after{transition:none}}
-</style><link rel="stylesheet" href="pages.css">
+</style><link rel="stylesheet" href="pages.css?v=clippings">
 <main id="home">
-<h1 aria-label="HXRMLESS"><span>H</span><span>X</span><span>R</span><span>M</span><span>L</span><span>E</span><span>S</span><span>S</span></h1>
+<h1><img src="hxrmless.webp" alt="HXRMLESS" width="2058" height="574" fetchpriority="high"></h1>
 <figure>
  <div class="scrap"><div class="print"><img src="studio.png" alt="HXRMLESS looking wide-eyed at the camera between a microphone and a neon OPEN sign"></div></div>
  <i></i><i></i>
@@ -63,16 +70,16 @@ figure i+i{left:81%;top:14%;transform:rotate(24deg)}
 
 <footer>
 <nav aria-label="Social links">
-<a href="#tiktok"><span>TikTok</span></a>
-<a href="#youtube"><span>YouTube</span></a>
-<a href="#instagram"><span>Instagram</span></a>
+<a href="#tiktok"><span><img src="type-tiktok.webp" alt="TikTok"></span></a>
+<a href="#youtube"><span><img src="type-youtube.webp" alt="YouTube"></span></a>
+<a href="#instagram"><span><img src="type-instagram.webp" alt="Instagram"></span></a>
 </nav>
-<button class="discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M4.7 5a17 17 0 0 1 4.4-1.4l.7 1.4q2.2-.3 4.4 0l.7-1.4A17 17 0 0 1 19.3 5c2.5 3.8 3.8 8 3.6 12.2a16 16 0 0 1-5.7 3l-1.3-2q1.4-.5 2.3-1.2l-.5-.4a13.5 13.5 0 0 1-11.4 0l-.5.4q.9.7 2.3 1.2l-1.3 2a16 16 0 0 1-5.7-3C.9 13 2.2 8.8 4.7 5Zm3.6 5A2 2.3 0 1 0 8.3 14.6 2 2.3 0 1 0 8.3 10Zm7.4 0A2 2.3 0 1 0 15.7 14.6 2 2.3 0 1 0 15.7 10Z"/></svg>Discord <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M15 6V3H3V15H6"/></svg></button>
+<button class="discord" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M4.7 5a17 17 0 0 1 4.4-1.4l.7 1.4q2.2-.3 4.4 0l.7-1.4A17 17 0 0 1 19.3 5c2.5 3.8 3.8 8 3.6 12.2a16 16 0 0 1-5.7 3l-1.3-2q1.4-.5 2.3-1.2l-.5-.4a13.5 13.5 0 0 1-11.4 0l-.5.4q.9.7 2.3 1.2l-1.3 2a16 16 0 0 1-5.7-3C.9 13 2.2 8.8 4.7 5Zm3.6 5A2 2.3 0 1 0 8.3 14.6 2 2.3 0 1 0 8.3 10Zm7.4 0A2 2.3 0 1 0 15.7 14.6 2 2.3 0 1 0 15.7 10Z"/></svg><img src="type-discord.webp" alt="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M15 6V3H3V15H6"/></svg></button>
 </footer>
 </main>
 <main id="feed" hidden>
 <header>
- <a class="back" href="#home">← HXRMLESS</a>
+ <a class="back" href="#home">← <img src="hxrmless.webp" alt="HXRMLESS"></a>
  <h2><a class="profile" href="#"><span></span><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 41Q21 17 38 5M11 8L39 4Q36 15 35 31"/></svg></a></h2>
  <a class="handle" href="#">@hxrm_less</a>
 </header>
@@ -130,16 +137,24 @@ document.body.style.setProperty('--grain','url('+c.toDataURL()+')')
 // Keep the poster layers within three pixels of their resting positions.
 const poster=document.querySelector('main')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-// Switch one letter at a time, with an all-black beat between switches.
-const letters=poster.querySelectorAll('h1 span')
+// Flash one clipping at a time, with a dark beat between switches.
+// The boundaries follow the overlaps in the channel banner artwork.
+const titleArt=poster.querySelector('h1 img')
+const flash=titleArt.cloneNode()
+flash.alt=''
+flash.className='flash'
+flash.hidden=true
+titleArt.after(flash)
+const edges=[0,14.15,27.15,37.85,55,64.2,75.4,87.15,100]
 let sweepTimer,sweepFrame
 function sweep(){
  let index=0,lit=false,next=0
  function tick(now){
   if(now>=next){
    lit=!lit
-   letters[index].style.color=lit?'#929292':''
-   if(!lit && ++index===letters.length){
+   if(lit) flash.style.clipPath='inset(0 '+(100-edges[index+1])+'% 0 '+edges[index]+'%)'
+   flash.hidden=!lit
+   if(!lit && ++index===edges.length-1){
     sweepTimer=setTimeout(sweep,3400+Math.random()*3400)
     return
    }
@@ -153,7 +168,7 @@ function sweep(){
 function resetSweep(){
  clearTimeout(sweepTimer)
  cancelAnimationFrame(sweepFrame)
- for(const letter of letters) letter.style.color=''
+ flash.hidden=true
  if(!poster.hidden&&!document.hidden&&!reduced.matches) sweepTimer=setTimeout(sweep,700)
 }
 document.addEventListener('visibilitychange',resetSweep)
@@ -186,6 +201,5 @@ window.addEventListener('resize',queueDepth)
 reduced.addEventListener('change',settle)
 updateDepth()
 </script>
-<script src="paper.js"></script>
-<script src="pages.js"></script></html>
-
+<script src="paper.js?v=clippings"></script>
+<script src="pages.js?v=clippings"></script></html>

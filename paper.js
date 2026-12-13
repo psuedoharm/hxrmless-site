@@ -9,6 +9,7 @@ const paperTurn = (() => {
   canvas.setAttribute('aria-hidden','true')
   let renderer, active, resizeTimer
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  const stackedLayout = matchMedia('(max-aspect-ratio: 6/5)')
   const clamp = x => Math.max(0,Math.min(1,x))
   const smooth = x => clamp(x)**2 * (3 - 2*clamp(x))
   const asURL = blob => new Promise((resolve,reject) => {
@@ -38,8 +39,15 @@ const paperTurn = (() => {
     }
     return out
   }
+  // Only the three-column layout puts a photo in the path of the tear.
+  // In stacked rows all three photos stay printed on the left sheet.
+  function loosePhoto(sheet) {
+    return stackedLayout.matches ? null : sheet.querySelector('.story:nth-child(2) .thumb')
+  }
   async function print(sheet,rect,photoOnly) {
     const copy = sheet.cloneNode(true)
+    copy.querySelector('h1 .flash')?.remove()
+    loosePhoto(copy)?.classList.add('loose')
     const imgs = Array.from(copy.querySelectorAll('img'))
     const [stock,font] = await Promise.all([
       embed('paper.png'),embed('anton.ttf'),
@@ -51,9 +59,6 @@ const paperTurn = (() => {
     copy.removeAttribute('tabindex')
     copy.style.removeProperty('--x')
     copy.style.removeProperty('--y')
-    copy.querySelectorAll('h1 span').forEach(s => s.style.removeProperty('color'))
-    const middle = copy.querySelector('.story:nth-child(2) .thumb')
-    if (middle) middle.classList.add('loose')
     const markup = new XMLSerializer().serializeToString(copy)
     let css = Array.from(document.styleSheets,s => activeCSS(s.cssRules)).join('\n')
     css = css.replace(/url\([^)]*paper\.png["']?\)/g,'none')
@@ -81,7 +86,7 @@ const paperTurn = (() => {
     return [rect.width,rect.height,innerWidth,innerHeight,sheet.innerText,...Array.from(sheet.querySelectorAll('img'),img=>img.src)].join('|')
   }
   function middleBox(sheet,rect) {
-    const bounds=sheet.querySelector('.story:nth-child(2) .thumb')?.getBoundingClientRect()
+    const bounds=loosePhoto(sheet)?.getBoundingClientRect()
     return bounds && {
       x:(bounds.left + bounds.width/2-rect.left)/rect.width,
       y:(bounds.top + bounds.height/2-rect.top)/rect.height,
@@ -115,24 +120,23 @@ const paperTurn = (() => {
       if (old) renderer.discard(old)
       ready.set(sheet,{key,paper,printTex,mid})
       // Only the current set of cover images needs to remain in memory.
-      const keep = new Set(['paper.png','anton.ttf',poster.querySelector('img').src,...Array.from(document.querySelectorAll('#feed img'),e=>e.src)])
+      const keep = new Set(['paper.png','anton.ttf',...Array.from(document.querySelectorAll('#home img,#feed img'),e=>e.src)])
       for (const url of assets.keys()) if (!keep.has(url)) assets.delete(url)
     } catch (err) {
       console.warn('Using the lightweight page turn.',err.message)
     }
   }
 
-  // A wandering break with short paper fibers. Both sides sample the same
-  // edge. Its center passes through the loose print at every viewport size.
-  function tearPath(mid) {
+  // Both halves and any loose print use the same fracture.
+  function tearPath(mid,stacked) {
     const rows = 2048
     const bytes = new Uint8Array(rows*4)
     const random = () => Math.random()-.5
     const drift = random()*.085
     const phase = random()*1.3
     const wave = y => .032*Math.sin(y*6.8+phase) + .011*Math.sin(y*15-1.5) + drift*(y-.5)
-    const base = mid ? mid.x-wave(mid.y) : .574+random()*.055
-    const guide = y => base + wave(y) + (mid?.x < .3 ? .27*(y-mid.y)**2 : 0)
+    const base = stacked ? .5 : mid ? mid.x-wave(mid.y) : .574+random()*.055
+    const guide = y => base + wave(y)
     const offsets = new Float32Array(rows)
     for (let span=128;span>=1;span/=2) {
       let a=random(), b=random()
@@ -210,7 +214,6 @@ const paperTurn = (() => {
       n.xy=rot(roll)*n.xy;
       p=vec3(hinge,0.)+local;
       p.x+=side*w*(.022*drop+fallTime*(side<0.?.40:.53));
-      if (photo.x<.3) p.x+=w*fallTime*(side<0.?.315:.15);
       p.y+=h*(.013*drop+fallTime*(.07+5.7*fallTime));
       p.z+=w*(.035*drop+fallTime*(side<0.?.44:.12));
     } else {
@@ -448,16 +451,14 @@ const paperTurn = (() => {
       gl.depthFunc(gl.LEQUAL)
       gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
       const tall=clamp(rect.height/rect.width-1)
-      const split=mid?.x ?? path.guide(0)
-      const narrowLeft=smooth((.42-split)/.19)
+      const split=path.guide(mid?.y ?? 0)
       function draw(t) {
         const front=progress(t)
         // The broader right fold hits the outside edge first. Direct its
         // remaining shadow down the sheet so it keeps the left fold's reach.
         const spill=Math.max(0,front*(.62+.48*tall)-(1-split))
         const reach=Math.min(.79+.17*tall, .55-.12*tall+spill*(1.5-.18*tall))
-        const rightX=(.26+.02*tall-.08*smooth(spill/.14)*(1-tall))*(1-.6*narrowLeft)
-        const rightY=reach*(1-.58*narrowLeft)
+        const rightX=.26+.02*tall-.08*smooth(spill/.14)*(1-tall)
         const free=clamp((t-.675)/.325)
         const extra=clamp((t-.695)/.305)
         gl.depthMask(true)
@@ -486,8 +487,8 @@ const paperTurn = (() => {
             gl.uniform1f(loc.drop,smooth((t-when+.145)/.17))
             gl.uniform1f(loc.fallTime,fall)
             gl.uniform1f(loc.side,side)
-            if (side<0) gl.uniform2f(loc.shadowRay,-.36+.19*narrowLeft,.48+.51*narrowLeft)
-            else gl.uniform2f(loc.shadowRay,rightX,rightY)
+            if (side<0) gl.uniform2f(loc.shadowRay,-.36,.48)
+            else gl.uniform2f(loc.shadowRay,rightX,reach)
             gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)
           }
         }
@@ -529,12 +530,13 @@ const paperTurn = (() => {
     stage.inert=true
     stage.setAttribute('aria-hidden','true')
     document.body.append(stage)
+    const ys=Array.from({length:751},(_,i)=>i/750)
+    const seam=ys.map(y=>path.xAt(y)*100+'% '+y*100+'%')
     for(const side of [1,-1]) {
       const copy=sheet.cloneNode(true)
+      copy.querySelector('h1 .flash')?.remove()
       const corner=side<0?'0%':'100%'
       copy.classList.add('leaf')
-      const ys=Array.from({length:751},(_,i)=>i/750)
-      const seam=ys.map(y=>path.xAt(y)*100+'% '+y*100+'%')
       Object.assign(copy.style,{
         width:rect.width+'px',height:rect.height+'px',top:rect.top+'px',left:rect.left+'px',
         transformOrigin:corner+' 90%',clipPath:'polygon('+corner+' 0,'+seam.join(',')+','+corner+' 100%)'
@@ -543,16 +545,15 @@ const paperTurn = (() => {
         const loose=copy.cloneNode(true)
         loose.classList.add('loose-only')
         loose.style.transformOrigin=mid.x*100+'% '+mid.y*100+'%'
-        copy.querySelector('.story:nth-child(2) .thumb').style.visibility='hidden'
+        loosePhoto(copy).style.visibility='hidden'
         stage.append(loose)
         const release = side<0 ? .53 : .59
-        const speed = mid.x<.3 && side<0 ? .04 : .22
         const pose=(x,y,angle,yaw) => 'translate3d('+side*x+'px,'+y+'px,38px) rotateZ('+angle+'deg) rotateY('+yaw+'deg)'
         loose.animate([
           {transform:pose(0,0,0,0),offset:0},
           {transform:pose(0,0,0,0),offset:release-.13},
           {transform:pose(.03*rect.width,6,-5*side,-25),offset:release,easing:'cubic-bezier(.36,.04,.72,.44)'},
-          {transform:pose(speed*rect.width,rect.height*.88,side*65,-85)}
+          {transform:pose(.22*rect.width,rect.height*.88,side*65,-85)}
         ],{duration,fill:'forwards'})
       }
       // Preserve the changing width of the unprinted edge even on a fast
@@ -587,7 +588,7 @@ const paperTurn = (() => {
     const page=ready.get(sheet)
     const usable=page && page.key===pageKey(sheet,rect)
     const mid=usable?page.mid:middleBox(sheet,rect)
-    const path=tearPath(mid)
+    const path=tearPath(mid,stackedLayout.matches)
     const turn=usable && renderer.start(page,rect,path)
     if (!turn) return lightweight(sheet,rect,path,mid)
     document.body.append(canvas)

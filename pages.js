@@ -106,7 +106,11 @@
         time.dateTime = post.date
         time.textContent = dateFormat.format(new Date(post.date))
       } else time.textContent = result.source === 'YouTube Shorts' ? 'YouTube Short' : 'YouTube video'
-      card.querySelector('b').textContent = post.title
+      // Mix type at the word level so live captions stay readable at small sizes.
+      const title = post.title || ''
+      const first = document.createElement('strong')
+      first.textContent = title.split(/\s/,1)[0]
+      card.querySelector('b').append(first,title.slice(first.textContent.length))
       return card
     })
     stories.replaceChildren(...cards)
@@ -174,7 +178,8 @@
       const [label,url,size] = networks[route]
       feed.style.setProperty('--title-size',size+'cqw')
       feed.style.setProperty('--stretch',21/size)
-      feed.querySelector('.profile span').textContent = label
+      const lettering = poster.querySelector('nav a[href="#'+route+'"] img')
+      feed.querySelector('.profile span').replaceChildren(lettering.cloneNode())
       feed.querySelector('.profile').href = url
       feed.querySelector('.handle').href = url
 
