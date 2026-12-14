@@ -10,6 +10,11 @@ const paperTurn = (() => {
   let renderer, active, resizeTimer
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const stackedLayout = matchMedia('(max-aspect-ratio: 6/5)')
+  // An SVG foreignObject can decode successfully on mobile while losing the
+  // images and fitting the whole layout into just one quadrant of the texture.
+  // Keep phone pages in the browser's normal layout, including in landscape.
+  const touch = matchMedia('(any-pointer: coarse)')
+  const useLeaves = () => stackedLayout.matches || touch.matches || navigator.maxTouchPoints > 0
   const clamp = x => Math.max(0,Math.min(1,x))
   const smooth = x => clamp(x)**2 * (3 - 2*clamp(x))
   const asURL = blob => new Promise((resolve,reject) => {
@@ -77,8 +82,17 @@ const paperTurn = (() => {
     layer.height = height
     const ctx = layer.getContext('2d')
     ctx.drawImage(image,0,0,width,height)
-    // Use an ordinary CSS page turn on browsers that restrict SVG rasterization.
-    if (!photoOnly && ctx.getImageData(2,2,1,1).data[3] < 200) throw Error('No paper surface')
+    // A single opaque corner cannot rule out a partial desktop raster.
+    if (!photoOnly) {
+      const probe = document.createElement('canvas')
+      probe.width = probe.height = 16
+      const sample = probe.getContext('2d')
+      sample.drawImage(layer,0,0,16,16)
+      const pixels = sample.getImageData(0,0,16,16).data
+      for (let i=3;i<pixels.length;i+=4) {
+        if (pixels[i]<200) throw Error('Incomplete paper surface')
+      }
+    }
     return layer
   }
 
@@ -94,7 +108,7 @@ const paperTurn = (() => {
     }
   }
   async function prepare(sheet) {
-    if (!sheet || reducedMotion.matches || sheet.hidden) return
+    if (!sheet || reducedMotion.matches || sheet.hidden || useLeaves()) return
     const ticket = {}
     pending.set(sheet,ticket)
     try {
@@ -105,7 +119,7 @@ const paperTurn = (() => {
       while(active && pending.get(sheet)===ticket && !sheet.hidden) await nextPaint()
       await document.fonts.ready
       await nextPaint()
-      if (pending.get(sheet)!==ticket || sheet.hidden) return
+      if (pending.get(sheet)!==ticket || sheet.hidden || useLeaves()) return
       renderer ??= setup()
       if (!renderer) return
       const rect = sheet.getBoundingClientRect()
@@ -113,7 +127,7 @@ const paperTurn = (() => {
       if (ready.get(sheet)?.key === key) return
       const mid = middleBox(sheet,rect)
       const [surface,cutout] = await Promise.all([print(sheet,rect,false),mid && print(sheet,rect,true)])
-      if (pending.get(sheet)!==ticket || sheet.hidden) return
+      if (pending.get(sheet)!==ticket || sheet.hidden || useLeaves()) return
       const old = ready.get(sheet)
       const paper = renderer.texture(surface)
       const printTex = cutout && renderer.texture(cutout)
@@ -523,27 +537,41 @@ const paperTurn = (() => {
     }}
   }
 
-  // Fallback uses two rigid CSS leaves with the same torn silhouette.
-  function lightweight(sheet,rect,path,mid) {
+  // Each side is an intact, full-size page. Only the masks and the backs of
+  // the folds move until the fracture reaches the bottom of the page.
+  function foldedLeaves(sheet,rect,path,mid) {
+    const {width:w,height:h}=rect
     const stage = document.createElement('div')
     stage.className='rip-stage'
     stage.inert=true
     stage.setAttribute('aria-hidden','true')
-    document.body.append(stage)
-    const ys=Array.from({length:751},(_,i)=>i/750)
-    const seam=ys.map(y=>path.xAt(y)*100+'% '+y*100+'%')
+    const folds=[]
+    const rows=Math.min(900,Math.ceil(h))
+    const ys=Array.from({length:rows+1},(_,i)=>i/rows)
+    const position={width:w+'px',height:h+'px',top:rect.top+'px',left:rect.left+'px'}
+    const part=(parent,name)=>{
+      const el=document.createElement('div')
+      el.className=name
+      parent.append(el)
+      return el
+    }
     for(const side of [1,-1]) {
+      const right=side>0
+      const corner=right?'100%':'0%'
+      const wing=part(stage,'wing')
+      Object.assign(wing.style,position,{transformOrigin:corner+' 90%'})
       const copy=sheet.cloneNode(true)
       copy.querySelector('h1 .flash')?.remove()
-      const corner=side<0?'0%':'100%'
+      // Subpixel overlap prevents a hairline showing through the unbroken seam.
+      const seam=ys.map(y=>(path.xAt(y)*w-side*.6).toFixed(2)+'px '+(y*h).toFixed(2)+'px')
+      const shape='polygon('+corner+' 0,'+seam.join(',')+','+corner+' 100%)'
       copy.classList.add('leaf')
-      Object.assign(copy.style,{
-        width:rect.width+'px',height:rect.height+'px',top:rect.top+'px',left:rect.left+'px',
-        transformOrigin:corner+' 90%',clipPath:'polygon('+corner+' 0,'+seam.join(',')+','+corner+' 100%)'
-      })
+      Object.assign(copy.style,{width:w+'px',height:h+'px',top:0,left:0,clipPath:shape})
+      wing.append(copy)
       if (mid) {
         const loose=copy.cloneNode(true)
         loose.classList.add('loose-only')
+        Object.assign(loose.style,position)
         loose.style.transformOrigin=mid.x*100+'% '+mid.y*100+'%'
         loosePhoto(copy).style.visibility='hidden'
         stage.append(loose)
@@ -556,59 +584,74 @@ const paperTurn = (() => {
           {transform:pose(.22*rect.width,rect.height*.88,side*65,-85)}
         ],{duration,fill:'forwards'})
       }
-      // Preserve the changing width of the unprinted edge even on a fast
-      // return tap, before the WebGL textures have finished loading.
+      const shade=part(copy,'cast')
+      const back=part(wing,'fold')
+      shade.style.clipPath=back.style.clipPath=shape
+      const bend=part(back,'bend')
+      const pulp=part(back,'fibers')
       const inner=ys.map(y=>{
-        const width=.6/rect.width+path.exposed(side,y)*(.013+3.4/rect.width)
-        return (path.xAt(y)+side*width)*100+'% '+y*100+'%'
+        const width=.8+path.exposed(side,y)*(.013*w+3.4)
+        return (path.xAt(y)*w+side*width).toFixed(2)+'px '+(y*h).toFixed(2)+'px'
       })
-      const pulp=document.createElement('div')
-      Object.assign(pulp.style,{
-        position:'absolute',inset:0,zIndex:3,background:'#fffdf6',
-        clipPath:'polygon('+seam.concat(inner.reverse()).join(',')+')'
+      pulp.style.clipPath='polygon('+seam.concat(inner.reverse()).join(',')+')'
+
+      // Reflect the torn corner across a moving diagonal. Its shadow projects
+      // a little farther onto the printed face and stays clipped to that face.
+      const k=(right?1.12:.76)*w/h
+      const angle=Math.atan2(-k,-side)
+      const far=side*4*w+'px'
+      const matrix=(distance,amount)=>{
+        const scale=(1+amount)/(1+k*k)
+        const cross=-scale*side*k
+        return 'matrix('+[1-scale,cross,cross,1-scale*k*k,scale*side*distance,scale*k*distance].join(',')+')'
+      }
+      folds.push((x,y,leave)=>{
+        const d=side*x+k*y
+        wing.style.clipPath='polygon('+far+' 0,'+side*d+'px 0,'+side*(d-k*h)+'px 100%,'+far+' 100%)'
+        back.style.transform=matrix(d,right?.74:.68)
+        shade.style.transform=matrix(d,right?1.12:1.06)
+        bend.style.transform='translate('+x+'px,'+y+'px) rotate('+angle+'rad)'
+        if (leave>0) {
+          wing.style.transform='translate3d('+side*leave*innerWidth*1.12+'px,'+leave*h*(right?-.09:.14)+'px,'+leave*w*.22+'px) rotateZ('+leave*(right?14:-22)+'deg) rotateY('+leave*(right?34:-42)+'deg)'
+        }
       })
-      copy.append(pulp)
-      stage.append(copy)
-      const right=side>0
-      copy.animate([
-        {transform:'translate3d(0,0,0) rotateY(0) rotateZ(0)',offset:0},
-        {transform:'translate3d(0,0,0) rotateY('+(right?9:-12)+'deg) rotateZ('+(right?3:-2)+'deg)',offset:.45},
-        {transform:'translate3d('+side*6+'%,0,0) rotateY('+(right?31:-38)+'deg) rotateZ('+(right?11:-8)+'deg)',offset:.72},
-        {transform:'translate3d('+side*110+'vw,0,'+(right?125:160)+'px) rotateY('+(right?74:-86)+'deg) rotateZ('+(right?14:-22)+'deg)'}
-      ],{duration,fill:'forwards'})
     }
-    const stop=()=>{clearTimeout(timer);stage.remove();active=null}
-    const timer=setTimeout(stop,duration)
-    active=stop
+    return {stage,draw(t){
+      const front=progress(t)
+      const leave=clamp((t-.675)/.325)**2
+      for (const fold of folds) fold(path.guide(front)*w,(front+.12*leave)*h,leave)
+    }}
   }
   function rip(sheet) {
     active?.()
     if (reducedMotion.matches || !sheet.animate) return
     const rect = sheet.getBoundingClientRect()
-    const page=ready.get(sheet)
+    const page=!useLeaves() && ready.get(sheet)
     const usable=page && page.key===pageKey(sheet,rect)
     const mid=usable?page.mid:middleBox(sheet,rect)
     const path=tearPath(mid,stackedLayout.matches)
-    const turn=usable && renderer.start(page,rect,path)
-    if (!turn) return lightweight(sheet,rect,path,mid)
-    document.body.append(canvas)
+    const turn=(usable && renderer.start(page,rect,path)) || foldedLeaves(sheet,rect,path,mid)
+    const stage=turn.stage || canvas
+    document.body.append(stage)
+    const width=innerWidth
     let frameId
     const stop=()=>{
       cancelAnimationFrame(frameId)
-      canvas.remove()
-      turn.dispose()
+      stage.remove()
+      turn.dispose?.()
       active=null
     }
     active=stop
     const start=performance.now()
     const frame=now=>{
       const t=clamp((now-start)/duration)
-      if (t===1 || document.hidden || reducedMotion.matches) return stop()
+      if (t===1 || document.hidden || reducedMotion.matches || innerWidth!==width) return stop()
       turn.draw(t)
       frameId=requestAnimationFrame(frame)
     }
     frame(start)
   }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) active?.()})
   window.addEventListener('resize',()=>{
     clearTimeout(resizeTimer)
     resizeTimer=setTimeout(()=>prepare(document.querySelector('body > main:not([hidden])')),90)

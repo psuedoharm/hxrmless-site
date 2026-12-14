@@ -102,7 +102,13 @@ main:focus{outline:0}
 
 .rip-stage{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden;perspective:1600px}
 canvas.rip-stage{display:block;width:100%;height:100%}
-.rip-stage .leaf{position:absolute;margin:0;min-width:0!important;min-height:0!important;backface-visibility:hidden;will-change:transform}
+.rip-stage .leaf{position:absolute;margin:0;min-width:0!important;min-height:0!important}
+.rip-stage .wing{position:absolute;will-change:transform}
+.wing .fold,.wing .cast,.wing .fibers{position:absolute;inset:0;transform-origin:0 0}
+.wing .cast{z-index:3;background:#27160e68}
+.wing .fold{z-index:1;background:#ede2ce url(paper.png) center/cover;background-blend-mode:luminosity}
+.wing .fibers{background:#fffdf6}
+.wing .bend{position:absolute;top:-150%;height:300%;width:20%;transform-origin:0 50%;background:linear-gradient(90deg,#fff9eeb0,#87704a45 16%,#4b332029 38%,transparent)}
 
 .rip-stage .loose-only{visibility:hidden;z-index:1;background:none}
 .loose-only .story:nth-child(2) .thumb{visibility:visible}
