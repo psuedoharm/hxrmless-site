@@ -106,11 +106,7 @@
         time.dateTime = post.date
         time.textContent = dateFormat.format(new Date(post.date))
       } else time.textContent = result.source === 'YouTube Shorts' ? 'YouTube Short' : 'YouTube video'
-      // Mix type at the word level so live captions stay readable at small sizes.
-      const title = post.title || ''
-      const first = document.createElement('strong')
-      first.textContent = title.split(/\s/,1)[0]
-      card.querySelector('b').append(first,title.slice(first.textContent.length))
+      card.querySelector('.caption b').textContent = post.title || ''
       return card
     })
     stories.replaceChildren(...cards)
