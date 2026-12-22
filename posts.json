@@ -47,6 +47,13 @@
   ],
   "youtube": [
     {
+      "id": "e8RyDi_go-w",
+      "title": "Minecraft, But There's No Catch (Ep. 1)",
+      "url": "https://www.youtube.com/watch?v=e8RyDi_go-w",
+      "date": "2026-12-22T15:45:42.000Z",
+      "image": "cover-youtube-e8RyDi_go-w.jpg"
+    },
+    {
       "id": "r9c7AhHiaNc",
       "title": "i made a mod where the chickens dance to whatever song my chat plays",
       "url": "https://www.youtube.com/shorts/r9c7AhHiaNc",
@@ -59,13 +66,6 @@
       "url": "https://www.youtube.com/shorts/fl6hCNpssxo",
       "date": "2026-12-22T08:43:36.000Z",
       "image": "cover-youtube-fl6hCNpssxo.jpg"
-    },
-    {
-      "id": "qeS3F8ZJk80",
-      "title": "i made a mod where the chickens dance to whatever song my chat plays",
-      "url": "https://www.youtube.com/shorts/qeS3F8ZJk80",
-      "date": "2026-12-22T08:41:09.000Z",
-      "image": "cover-youtube-qeS3F8ZJk80.jpg"
     }
   ]
 }
