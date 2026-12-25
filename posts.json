@@ -47,25 +47,25 @@
   ],
   "youtube": [
     {
+      "id": "C6bMMdgv22I",
+      "title": "this game KNOWS you're streaming...",
+      "url": "https://www.youtube.com/watch?v=C6bMMdgv22I",
+      "date": null,
+      "image": "cover-youtube-C6bMMdgv22I.jpg"
+    },
+    {
+      "id": "X6JtM0AnMPA",
+      "title": "this game takes screenshots of you...",
+      "url": "https://www.youtube.com/watch?v=X6JtM0AnMPA",
+      "date": null,
+      "image": "cover-youtube-X6JtM0AnMPA.jpg"
+    },
+    {
       "id": "KYaW2clGLoo",
-      "title": "GiggleLand IS NOT WHAT YOU THINK! EP. 1",
+      "title": "GiggleLand IS TERRIFYING! EP. 1",
       "url": "https://www.youtube.com/watch?v=KYaW2clGLoo",
       "date": "2026-12-24T05:36:23.000Z",
       "image": "cover-youtube-KYaW2clGLoo.jpg"
-    },
-    {
-      "id": "0aveMyXr69o",
-      "title": "wtf this game surprised tf out of me",
-      "url": "https://www.youtube.com/watch?v=0aveMyXr69o",
-      "date": "2026-12-24T05:14:35.000Z",
-      "image": "cover-youtube-0aveMyXr69o.jpg"
-    },
-    {
-      "id": "i6vyLE90eB8",
-      "title": "will day 12 be my day?",
-      "url": "https://www.youtube.com/shorts/i6vyLE90eB8",
-      "date": "2026-12-23T19:56:07.000Z",
-      "image": "cover-youtube-i6vyLE90eB8.jpg"
     }
   ]
 }
