@@ -24,6 +24,13 @@
   ],
   "instagram": [
     {
+      "id": "DhZW72lMFB5",
+      "title": "day 13 went well",
+      "url": "https://www.instagram.com/p/DhZW72lMFB5/",
+      "date": "2026-12-26T03:12:54.000Z",
+      "image": "cover-instagram-DhZW72lMFB5.jpg"
+    },
+    {
       "id": "DeayLH-G7AH",
       "title": "HEAD TRIP 2026 BEST SET LIST OATTT",
       "url": "https://www.instagram.com/p/DeayLH-G7AH/",
@@ -36,16 +43,16 @@
       "url": "https://www.instagram.com/p/DbuBItCjIiX/",
       "date": "2026-08-07T00:37:20.000Z",
       "image": "cover-instagram-DbuBItCjIiX.jpg"
-    },
-    {
-      "id": "DbtjCkxgbPX",
-      "title": "quest",
-      "url": "https://www.instagram.com/p/DbtjCkxgbPX/",
-      "date": "2026-08-06T20:14:21.000Z",
-      "image": "cover-instagram-DbtjCkxgbPX.jpg"
     }
   ],
   "youtube": [
+    {
+      "id": "SGIkH6SKTbs",
+      "title": "day 13 went well",
+      "url": "https://www.youtube.com/shorts/SGIkH6SKTbs",
+      "date": "2026-12-26T03:12:22.000Z",
+      "image": "cover-youtube-SGIkH6SKTbs.jpg"
+    },
     {
       "id": "C6bMMdgv22I",
       "title": "this game KNOWS you're streaming...",
@@ -59,13 +66,6 @@
       "url": "https://www.youtube.com/watch?v=X6JtM0AnMPA",
       "date": "2026-12-25T04:11:17.000Z",
       "image": "cover-youtube-X6JtM0AnMPA.jpg"
-    },
-    {
-      "id": "KYaW2clGLoo",
-      "title": "GiggleLand IS NOT WHAT YOU THINK! EP. 1",
-      "url": "https://www.youtube.com/watch?v=KYaW2clGLoo",
-      "date": "2026-12-24T05:36:23.000Z",
-      "image": "cover-youtube-KYaW2clGLoo.jpg"
     }
   ]
 }
