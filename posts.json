@@ -24,13 +24,6 @@
   ],
   "instagram": [
     {
-      "id": "DhZW72lMFB5",
-      "title": "day 13 went well",
-      "url": "https://www.instagram.com/p/DhZW72lMFB5/",
-      "date": "2026-12-26T03:12:54.000Z",
-      "image": "cover-instagram-DhZW72lMFB5.jpg"
-    },
-    {
       "id": "DeayLH-G7AH",
       "title": "HEAD TRIP 2026 BEST SET LIST OATTT",
       "url": "https://www.instagram.com/p/DeayLH-G7AH/",
@@ -43,29 +36,36 @@
       "url": "https://www.instagram.com/p/DbuBItCjIiX/",
       "date": "2026-08-07T00:37:20.000Z",
       "image": "cover-instagram-DbuBItCjIiX.jpg"
+    },
+    {
+      "id": "DbtjCkxgbPX",
+      "title": "quest",
+      "url": "https://www.instagram.com/p/DbtjCkxgbPX/",
+      "date": "2026-08-06T20:14:21.000Z",
+      "image": "cover-instagram-DbtjCkxgbPX.jpg"
     }
   ],
   "youtube": [
+    {
+      "id": "PEggRTO5xZI",
+      "title": "lool i didnt expect them to be beaten so easily",
+      "url": "https://www.youtube.com/shorts/PEggRTO5xZI",
+      "date": "2026-12-26T03:44:46.000Z",
+      "image": "cover-youtube-PEggRTO5xZI.jpg"
+    },
+    {
+      "id": "MmRnOdtCZ_Q",
+      "title": "lool i didnt expect them to be beaten so easily",
+      "url": "https://www.youtube.com/shorts/MmRnOdtCZ_Q",
+      "date": "2026-12-26T03:18:42.000Z",
+      "image": "cover-youtube-MmRnOdtCZ_Q.jpg"
+    },
     {
       "id": "SGIkH6SKTbs",
       "title": "day 13 went well",
       "url": "https://www.youtube.com/shorts/SGIkH6SKTbs",
       "date": "2026-12-26T03:12:22.000Z",
       "image": "cover-youtube-SGIkH6SKTbs.jpg"
-    },
-    {
-      "id": "C6bMMdgv22I",
-      "title": "this game KNOWS you're streaming...",
-      "url": "https://www.youtube.com/watch?v=C6bMMdgv22I",
-      "date": "2026-12-25T04:37:08.000Z",
-      "image": "cover-youtube-C6bMMdgv22I.jpg"
-    },
-    {
-      "id": "X6JtM0AnMPA",
-      "title": "this game takes screenshots of you...",
-      "url": "https://www.youtube.com/watch?v=X6JtM0AnMPA",
-      "date": "2026-12-25T04:11:17.000Z",
-      "image": "cover-youtube-X6JtM0AnMPA.jpg"
     }
   ]
 }
