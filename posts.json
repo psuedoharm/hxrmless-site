@@ -47,6 +47,13 @@
   ],
   "youtube": [
     {
+      "id": "rybtqa8hqZ8",
+      "title": "Turning Minecraft into Terraria with Mods",
+      "url": "https://www.youtube.com/watch?v=rybtqa8hqZ8",
+      "date": "2026-12-31T15:32:07.000Z",
+      "image": "cover-youtube-rybtqa8hqZ8.jpg"
+    },
+    {
       "id": "mnyqXGrm6I8",
       "title": "The Guy Who Punched His Monitor Plays Cal in GTA 6",
       "url": "https://www.youtube.com/watch?v=mnyqXGrm6I8",
@@ -59,13 +66,6 @@
       "url": "https://www.youtube.com/shorts/doBxgLdcZZ0",
       "date": "2026-12-30T07:46:48.000Z",
       "image": "cover-youtube-doBxgLdcZZ0.jpg"
-    },
-    {
-      "id": "8pBpExRYnpI",
-      "title": "You Made Me Producer Tags?",
-      "url": "https://www.youtube.com/shorts/8pBpExRYnpI",
-      "date": "2026-12-28T09:57:27.000Z",
-      "image": "cover-youtube-8pBpExRYnpI.jpg"
     }
   ]
 }
