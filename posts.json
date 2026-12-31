@@ -24,6 +24,13 @@
   ],
   "instagram": [
     {
+      "id": "Dhmfe5lsFcA",
+      "title": "Just tryna buy my own house",
+      "url": "https://www.instagram.com/p/Dhmfe5lsFcA/",
+      "date": "2026-12-31T05:37:20.000Z",
+      "image": "cover-instagram-Dhmfe5lsFcA.jpg"
+    },
+    {
       "id": "DeayLH-G7AH",
       "title": "HEAD TRIP 2026 BEST SET LIST OATTT",
       "url": "https://www.instagram.com/p/DeayLH-G7AH/",
@@ -36,16 +43,16 @@
       "url": "https://www.instagram.com/p/DbuBItCjIiX/",
       "date": "2026-08-07T00:37:20.000Z",
       "image": "cover-instagram-DbuBItCjIiX.jpg"
-    },
-    {
-      "id": "DbtjCkxgbPX",
-      "title": "quest",
-      "url": "https://www.instagram.com/p/DbtjCkxgbPX/",
-      "date": "2026-08-06T20:14:21.000Z",
-      "image": "cover-instagram-DbtjCkxgbPX.jpg"
     }
   ],
   "youtube": [
+    {
+      "id": "mnyqXGrm6I8",
+      "title": "The Guy Who Punched His Monitor Plays Cal in GTA 6",
+      "url": "https://www.youtube.com/watch?v=mnyqXGrm6I8",
+      "date": null,
+      "image": "cover-youtube-mnyqXGrm6I8.jpg"
+    },
     {
       "id": "doBxgLdcZZ0",
       "title": "One mile in under a minute without crashing? Vice City Day 15 (Music)",
@@ -59,13 +66,6 @@
       "url": "https://www.youtube.com/shorts/8pBpExRYnpI",
       "date": "2026-12-28T09:57:27.000Z",
       "image": "cover-youtube-8pBpExRYnpI.jpg"
-    },
-    {
-      "id": "ETDE_h5fGMY",
-      "title": "Soulja Boy is making a game? 💀",
-      "url": "https://www.youtube.com/shorts/ETDE_h5fGMY",
-      "date": "2026-12-28T07:34:41.000Z",
-      "image": "cover-youtube-ETDE_h5fGMY.jpg"
     }
   ]
 }
